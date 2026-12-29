@@ -1,0 +1,19 @@
+[package]
+name = "mfba"
+description = "MicroFreak Blind Access control window"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "mfba"
+path = "src/main.rs"
+
+[dependencies]
+mfba-core.workspace = true
+mfba-ipc.workspace = true
+wxdragon = "0.9.25"
+
+[build-dependencies]
+embed-manifest = "1.4"
+

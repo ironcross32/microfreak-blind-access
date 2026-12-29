@@ -1,0 +1,4 @@
+/target
+*.mff
+*.bin
+!testdata/*.txt

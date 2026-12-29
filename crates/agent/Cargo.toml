@@ -1,0 +1,22 @@
+[package]
+name = "mfba-agent"
+description = "MicroFreak Blind Access background agent: MIDI, speech, tray and hotkeys"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+mfba-core.workspace = true
+mfba-ipc.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+tracing-appender = "0.2"
+crossbeam-channel = "0.5"
+midir = "0.11"
+prismer = { version = "0.1.7", features = ["static"] }
+global-hotkey = "0.11"
+tray-icon = "0.28"
+interprocess = "2.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_System_Diagnostics_Debug"] }

@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  # The core (decoding, wording, golden transcripts, patcher) and the IPC
+  # crate are plain Rust and must pass on every platform.
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p mfba-core -p mfba-ipc
+
+  # The golden transcripts come from the real JavaScript companion. This
+  # regenerates them and fails if they no longer match the committed file.
+  golden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node golden/generate.cjs testdata/frames-v0.6.txt testdata/golden-v0.6.json
+      - run: git diff --exit-code testdata/golden-v0.6.json
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --workspace --locked
+      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  # macOS and Linux builds of the agent and window are not supported yet;
+  # this job shows how far they get without blocking the rest.
+  other-platforms:
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-3-dev libxdo-dev libayatana-appindicator3-dev libasound2-dev libspeechd-dev
+      - run: cargo build --workspace
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [core, golden, windows]
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install cargo-packager --locked
+      - run: cargo packager -c packager.toml --formats nsis
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: target/packages/*-setup.exe
