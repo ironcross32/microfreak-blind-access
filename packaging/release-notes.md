@@ -20,7 +20,7 @@ To go back to stock firmware, hold Shift + Arp + Oct while powering on the synth
 
 ## Known limits
 
-- Only tested with one MicroFreak on Windows 11. Not every feature of firmware patch 1.1 has been checked on hardware.
+- Only tested with one MicroFreak on Windows 11.
 - Exporting, deleting and moving samples have not been tried on hardware. Back up your samples first.
 - There is no macOS or Linux version.
 
