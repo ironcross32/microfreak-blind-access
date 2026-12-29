@@ -22,6 +22,19 @@ This project is unofficial. It is not affiliated with or endorsed by Arturia.
 Most of the speech needs the patched firmware. Live editing also works with
 stock firmware.
 
+## Installing
+
+Download the installer from the
+[Releases page](https://github.com/ironcross32/microfreak-blind-access/releases).
+It needs 64-bit Windows and installs for your user account only. It is not
+code signed, so SmartScreen may warn you.
+
+To use the patched firmware, get Arturia's 5.0.0.2084 update, choose File >
+Create patched firmware, and load the result with MIDI Control Center. This is
+an unofficial modification that you flash at your own risk. To return to stock
+firmware, hold Shift + Arp + Oct while powering on, then load the official
+update in MIDI Control Center.
+
 ## Default hotkeys
 
 | Action | Keys |

@@ -6,7 +6,7 @@ version = "0.1.0"
 description = "Speech and live editing for the Arturia MicroFreak, for blind players"
 authors = ["MicroFreak Blind Access contributors"]
 license-file = "LICENSE"
-before-packaging-command = "cargo build --release --workspace"
+before-packaging-command = "cargo build --release --workspace --locked && pwsh -NoProfile -File packaging/copy-runtime.ps1"
 out-dir = "target/packages"
 binaries-dir = "target/release"
 
@@ -20,6 +20,22 @@ path = "mfba-agent"
 [[resources]]
 src = "THIRD-PARTY-NOTICES.md"
 target = "THIRD-PARTY-NOTICES.md"
+
+[[resources]]
+src = "target/vcruntime/msvcp140.dll"
+target = "msvcp140.dll"
+
+[[resources]]
+src = "target/vcruntime/msvcp140_atomic_wait.dll"
+target = "msvcp140_atomic_wait.dll"
+
+[[resources]]
+src = "target/vcruntime/vcruntime140.dll"
+target = "vcruntime140.dll"
+
+[[resources]]
+src = "target/vcruntime/vcruntime140_1.dll"
+target = "vcruntime140_1.dll"
 
 [nsis]
 installer-mode = "currentUser"

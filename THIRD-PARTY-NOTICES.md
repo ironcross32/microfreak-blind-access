@@ -27,6 +27,13 @@ RPC client.
 Library Licence, which permits distributing binaries that link it statically
 under the terms of the distributor's choice.
 
+## Microsoft Visual C++ runtime
+
+The installer includes unmodified Visual C++ runtime DLLs (`msvcp140.dll`,
+`msvcp140_atomic_wait.dll`, `vcruntime140.dll` and `vcruntime140_1.dll`).
+They are Microsoft's redistributable files, distributed under the Visual
+Studio licence terms, and are not covered by this project's MIT licence.
+
 ## Rust crates
 
 These crates are linked into the programs, each under the licence stated in
