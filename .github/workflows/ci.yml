@@ -62,10 +62,11 @@ jobs:
       - run: cargo build --workspace
 
   # Builds the installer as a draft release. Test that installer, then publish
-  # the draft by hand.
+  # the draft by hand. It is Windows only, and the windows job runs every test,
+  # so it does not wait for macOS or Linux runners.
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [core, golden, windows]
+    needs: [golden, windows]
     runs-on: windows-latest
     permissions:
       contents: write
